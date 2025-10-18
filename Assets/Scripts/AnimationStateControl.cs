@@ -12,14 +12,24 @@ public class AnimationStateControl : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (Input.GetKey(KeyCode.W))
+        bool isWalking = Input.GetKey(KeyCode.W) || Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.D);
+        bool runPressed = Input.GetKey(KeyCode.LeftShift);
+
+        if (isWalking && !runPressed)
         {
             animator.SetBool("isWalking", true);
+            animator.speed = 1;
+            
         }
 
-        if(!Input.GetKey(KeyCode.W))
+        if(!isWalking)
         {
             animator.SetBool("isWalking", false);
+        }
+
+        if(isWalking && runPressed)
+        {
+            animator.speed = 2;
         }
 
     }
